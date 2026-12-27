@@ -1,0 +1,216 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Season 3 — Progress Scoreboard</title>
+<style>
+:root{--bg:#0b0d12;--fg:#f5f2ea;--mut:#9aa0ad;--acc:#ffc21a;--acc2:#35e0c2;--hot:#ff5a4d;--card:#151923;--line:#262c3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.35}
+.wrap{max-width:800px;margin:0 auto;padding:18px 14px 36px}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero{text-align:center;padding:26px 12px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(160deg,#1b1f2c,#0b0d12) padding-box,linear-gradient(110deg,var(--acc),var(--hot),var(--acc2),var(--acc)) border-box;background-size:100% 100%,300% 300%;animation:shift 9s ease infinite}
+.tag{font-size:12px;letter-spacing:.2em;color:var(--acc2);font-weight:700}
+h1{font-size:clamp(34px,10vw,72px);line-height:.95;margin:10px 0 8px;font-weight:900;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:13px}
+.pill{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--hot);color:var(--hot);font-size:11px;font-weight:800;letter-spacing:.12em}
+.sec{margin-top:26px}
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px}
+.score{border:2px solid var(--acc);border-radius:16px;padding:16px 12px;background:var(--card)}
+.score h2{text-align:center;color:var(--acc);font-size:15px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.big div,.tiles div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.big b{display:block;font-size:clamp(26px,8vw,46px);font-weight:900;color:var(--acc);line-height:1}
+.big .hot b{color:var(--hot)}
+.big i,.tiles i{font-style:normal;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tiles b{display:block;font-size:clamp(20px,6vw,30px);font-weight:900;color:var(--acc2);line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+td b{color:var(--acc)}
+tr.tot td{border-bottom:0;font-weight:800;font-size:15px}
+.note{font-size:11px;color:var(--mut);margin-top:8px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 4px;background:var(--line)}
+.bar .a{width:35.91%;background:var(--acc2)}
+.bar .b{width:64.09%;background:var(--acc)}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.legend b{color:var(--fg)}
+.bar2{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.bar2 span{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.panel p{margin:0 0 8px}.panel p:last-child{margin:0}
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.row .r{font-weight:900;color:var(--mut);min-width:22px;font-size:13px}
+.row .d{font-weight:900;font-size:20px;color:var(--acc);min-width:76px}
+.row .n{font-weight:700}
+.row .x{margin-left:auto;color:var(--mut);font-size:12px;text-align:right}
+.row.top{border-color:var(--acc)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
+.chips em{font-style:normal;color:var(--acc);font-weight:700;margin-left:4px}
+.bench{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bench div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;font-size:11px;color:var(--mut)}
+.bench b{display:block;color:var(--fg);font-size:14px}
+.bench em{display:block;font-style:normal;color:var(--hot);font-weight:900;font-size:20px;margin:2px 0}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.status div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--mut)}
+.status b{display:block;color:var(--fg);font-size:14px}
+.status .ok{border-color:var(--acc2)}.status .pa{border-color:var(--acc)}.status .pe{border-color:var(--hot)}
+.foot{text-align:center;margin-top:30px;padding:20px 10px;border-top:2px solid var(--acc)}
+.foot p{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.foot h3{margin:8px 0;font-size:clamp(22px,7vw,34px);font-weight:900;color:var(--acc)}
+@media (max-width:560px){.cols{grid-template-columns:1fr}.bench{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hero{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">🏆 FYR — SEASON 3 FOCUS ACHIEVEMENTS · NOCTIS DESCENT · SERVER 645</div>
+    <h1>WE DIDN'T COMPLETE TIMERS.<br><span>WE ERASED TIME.</span> ⚡</h1>
+    <div class="sub">Season 2, we erased time. Season 3, we made history.</div>
+    <div class="pill">PROGRESS REPORT · 23 DEC 2026 · NOT FINAL</div>
+  </div>
+
+  <div class="sec score">
+    <h2>📊 Season 3 — Progress Scoreboard</h2>
+    <div class="big">
+      <div><b>8,107d</b><i>Timers recorded</i></div>
+      <div class="hot"><b>6,563d</b><i>Time saved</i></div>
+    </div>
+    <div class="tiles">
+      <div><b>17.98</b><i>Years saved</i></div>
+      <div><b>223</b><i>Completed entries</i></div>
+      <div><b>81.09%</b><i>Reduction on started queues</i></div>
+    </div>
+    <table>
+      <tr><th>Metric</th><th>Build-Blitz</th><th>Co-op Research</th><th>Overall</th></tr>
+      <tr><td>Recorded entries</td><td>133</td><td>92</td><td><b>225</b></td></tr>
+      <tr><td>Completed</td><td>133</td><td>90</td><td><b>223</b></td></tr>
+      <tr><td>Original timers</td><td>3,035d</td><td>5,072d</td><td><b>8,107d</b></td></tr>
+      <tr class="tot"><td>🏆 Time saved</td><td><b>2,357d</b></td><td><b>4,206d</b></td><td><b>6,563d</b></td></tr>
+    </table>
+    <div class="note" style="margin-top:12px">Share of total time saved</div>
+    <div class="bar"><div class="a"></div><div class="b"></div></div>
+    <div class="legend"><span>🔨 BB <b>35.91%</b></span><span>🧬 CoRes <b>64.09%</b></span></div>
+    <div class="note">Season 3 tracks original and remaining timers directly, so every figure is a recorded reduction. No six-day cutoff estimates are used. Overall, 224 entries with recorded reductions reconcile mathematically.</div>
+  </div>
+
+  <div class="sec">
+    <h2>📈 Season 3 vs Season 2</h2>
+    <div class="panel">
+      <p><b>~1.8× the time saved.</b> Season 2 closed at ~3,667d reduced; Season 3 has already recorded 6,563d, and it isn't over.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>👑 Combined hall of fame · BB + CoRes</h2>
+    <div class="row top"><span class="r">1</span><span class="d">640d</span><span class="n">Pixie</span><span class="x">68 BB + 572 CoRes</span></div>
+    <div class="row top"><span class="r">2</span><span class="d">515d</span><span class="n">Gitski</span><span class="x">68 BB + 447 CoRes</span></div>
+    <div class="row top"><span class="r">3</span><span class="d">454d</span><span class="n">Candy</span><span class="x">CoRes</span></div>
+    <div class="row"><span class="r">4</span><span class="d">350d</span><span class="n">Val</span><span class="x">CoRes</span></div>
+    <div class="row"><span class="r">5</span><span class="d">342d</span><span class="n">Dracarlce</span><span class="x">131 BB + 211 CoRes</span></div>
+    <div class="row"><span class="r">6</span><span class="d">340d</span><span class="n">Judith</span><span class="x">45 BB + 295 CoRes</span></div>
+    <div class="row"><span class="r">7</span><span class="d">323d</span><span class="n">Menace</span><span class="x">54 BB + 269 CoRes</span></div>
+    <div class="row"><span class="r">8</span><span class="d">318d</span><span class="n">Duo</span><span class="x">15 BB + 303 CoRes</span></div>
+    <div class="row"><span class="r">9</span><span class="d">274d</span><span class="n">Kraj</span><span class="x">CoRes (paused entry incl.)</span></div>
+    <div class="row"><span class="r">10</span><span class="d">211d</span><span class="n">Esnik</span><span class="x">59 BB + 152 CoRes</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>🔨 Build-Blitz — infrastructure</h2>
+    <div class="tiles">
+      <div><b>133</b><i>Operations</i></div>
+      <div><b>2,357d</b><i>Saved · 6.46 yrs</i></div>
+      <div><b>77.66%</b><i>Time reduction</i></div>
+    </div>
+    <div class="tiles">
+      <div><b>22.82d</b><i>Avg original timer</i></div>
+      <div><b>17.72d</b><i>Avg saving per op</i></div>
+      <div><b>3,035d</b><i>Timers managed</i></div>
+    </div>
+    <div class="panel"><p>Highlights: 32 Power Plant upgrades, 11 Gold Statue upgrades, plus multiple Warbringer, Golden Aegis and Guardian of Life upgrades.</p></div>
+  </div>
+
+  <div class="sec">
+    <h2>💥 Top BB recipients</h2>
+    <div class="row top"><span class="r">1</span><span class="d">131d</span><span class="n">Dracarlce</span><span class="x">11 builds</span></div>
+    <div class="row top"><span class="r">2</span><span class="d">125d</span><span class="n">Escobar</span><span class="x">6 builds</span></div>
+    <div class="row top"><span class="r">3</span><span class="d">105d</span><span class="n">Chocolate Lover</span><span class="x">7 builds</span></div>
+    <div class="row"><span class="r">4</span><span class="d">103d</span><span class="n">Djamus</span><span class="x">6 builds</span></div>
+    <div class="row"><span class="r">5</span><span class="d">93d</span><span class="n">Jimmy</span><span class="x">6 builds</span></div>
+    <div class="row"><span class="r">6</span><span class="d">90d</span><span class="n">Knight</span><span class="x">5 builds</span></div>
+    <div class="row"><span class="r">7</span><span class="d">84d</span><span class="n">Philocast</span><span class="x">4 builds</span></div>
+    <div class="row"><span class="r">8</span><span class="d">83d</span><span class="n">Danger M</span><span class="x">3 builds</span></div>
+    <div class="row"><span class="r">9</span><span class="d">75d</span><span class="n">Jaga</span><span class="x">4 builds</span></div>
+    <div class="row"><span class="r">10</span><span class="d">72d</span><span class="n">Gal</span><span class="x">5 builds</span></div>
+    <div class="note">Also on the board: Gitski 68d · Pixie 68d · Luna 66d · Kas 66d · Esnik 59d · Bumblebee 59d · Menace 54d · Vinyaniv 49d · Labrat 48d · Pak_OtshelniK 48d · Meliboo 47d · Judith 45d · Geraal 44d · Mela 43d and more.</div>
+  </div>
+
+  <div class="sec">
+    <h2>🧬 Co-op Research — strategic development</h2>
+    <div class="tiles">
+      <div><b>90</b><i>Completed ops</i></div>
+      <div><b>4,206d</b><i>Saved · 64.09% of all</i></div>
+      <div><b>83.29%</b><i>Completed queue reduction</i></div>
+    </div>
+    <div class="panel"><p>4,966d of completed timers managed. The total is 4,136d from completed entries plus 70d from Kraj's paused research.</p></div>
+  </div>
+
+  <div class="sec">
+    <h2>🔬 Top CoRes recipients</h2>
+    <div class="row top"><span class="r">1</span><span class="d">572d</span><span class="n">Pixie</span><span class="x">9 entries</span></div>
+    <div class="row top"><span class="r">2</span><span class="d">454d</span><span class="n">Candy</span><span class="x">5 entries</span></div>
+    <div class="row top"><span class="r">3</span><span class="d">447d</span><span class="n">Gitski</span><span class="x">8 entries</span></div>
+    <div class="row"><span class="r">4</span><span class="d">350d</span><span class="n">Val</span><span class="x">2 entries</span></div>
+    <div class="row"><span class="r">5</span><span class="d">303d</span><span class="n">Duo</span><span class="x">7 entries</span></div>
+    <div class="row"><span class="r">6</span><span class="d">295d</span><span class="n">Judith</span><span class="x">4 entries</span></div>
+    <div class="row"><span class="r">7</span><span class="d">274d</span><span class="n">Kraj</span><span class="x">4 entries</span></div>
+    <div class="row"><span class="r">8</span><span class="d">269d</span><span class="n">Menace</span><span class="x">8 entries</span></div>
+    <div class="row"><span class="r">9</span><span class="d">211d</span><span class="n">Dracarlce</span><span class="x">6 entries</span></div>
+    <div class="row"><span class="r">10</span><span class="d">184d</span><span class="n">Pringle</span><span class="x">4 entries</span></div>
+    <div class="note">Also: Jacs 171d · Esnik 152d · Meliboo 150d · Baxie 134d (merged with Fadetobax) · Danger M 40d · Sky Blue 35d · Chocolate Lover 30d and more.</div>
+  </div>
+
+  <div class="sec">
+    <h2>💥 Exceptional research benchmarks</h2>
+    <div class="bench">
+      <div><b>Val</b><em>−300d</em>400d → 100d</div>
+      <div><b>Duo</b><em>−113d</em>119d → 6d</div>
+      <div><b>Jacs</b><em>−108d</em>122d → 14d</div>
+      <div><b>Pixie</b><em>−102d</em>109d → 7d</div>
+      <div><b>Gitski</b><em>−101d</em>113d → 12d</div>
+    </div>
+    <div class="note">Val's 400d entry is kept as recorded; it isn't known whether it is one research or several consolidated queues.</div>
+  </div>
+
+  <div class="sec">
+    <h2>🧭 Campaign status · progress, not final</h2>
+    <div class="status">
+      <div class="ok"><b>✅ Completed</b>223 entries · 8,001d managed · 6,493d saved</div>
+      <div class="pa"><b>⏸️ Paused</b>Kraj · 93d timer · 70d saved so far</div>
+      <div class="pe"><b>⏳ Pending</b>Vinyaniv · 13d timer · 0d saved yet</div>
+    </div>
+    <div class="note">Figures reflect the focus list as of 23 December 2026. Final Season 3 achievements will be reported when the campaign closes.</div>
+  </div>
+
+  <div class="foot">
+    <p>Spelling variants of the same player were merged for this board.</p>
+    <p>❤️ Every rotation, Blitz and queue swap built this. Thank you for the patience, coordination and grind.</p>
+    <h3>🔥 SEASON 3, WE MADE HISTORY!</h3>
+    <p>AND WE'RE NOT DONE YET. ⚡ FOCUS HARD. ROTATE FAST. ERASE TIME.</p>
+  </div>
+
+</div>
+</body>
+</html>
+
+</body></html>
